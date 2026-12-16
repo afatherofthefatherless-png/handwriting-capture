@@ -423,12 +423,33 @@
 
   function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
 
-  document.getElementById("btn-save").addEventListener("click", async function () {
-    finishCurrentIfAny();
-    saveLocal();
+  function writtenIndexes() {
     var todo = [];
     letters.forEach(function (L, n) { if (L.strokes.length) todo.push(n); });
-    if (!todo.length) { showStatus("Nothing written yet"); return; }
+    return todo;
+  }
+
+  function letterWord(count) {
+    return count === 1 ? " letter" : " letters";
+  }
+
+  function filesForWritten(todo) {
+    var files = [];
+    for (var k = 0; k < todo.length; k++) {
+      var n = todo[k];
+      var base = fileBase(n);
+      files.push(new File([JSON.stringify(letterJSON(n), null, 2)], base + ".json", { type: "application/json" }));
+      files.push(new File([letterSVG(n)], base + ".svg", { type: "image/svg+xml" }));
+    }
+    return files;
+  }
+
+  function sharingAvailable(files) {
+    if (typeof navigator.share !== "function" || typeof navigator.canShare !== "function") return false;
+    try { return navigator.canShare({ files: files }); } catch (e) { return false; }
+  }
+
+  async function downloadWritten(todo) {
     for (var k = 0; k < todo.length; k++) {
       var n = todo[k];
       download(new Blob([JSON.stringify(letterJSON(n), null, 2)], { type: "application/json" }), fileBase(n) + ".json");
@@ -436,7 +457,33 @@
       download(new Blob([letterSVG(n)], { type: "image/svg+xml" }), fileBase(n) + ".svg");
       await wait(350);
     }
-    showStatus("Saved " + todo.length + (todo.length === 1 ? " letter" : " letters"));
+  }
+
+  async function fallbackDownload(todo, reason) {
+    showStatus(reason);
+    await downloadWritten(todo);
+  }
+
+  document.getElementById("btn-save").addEventListener("click", function () {
+    finishCurrentIfAny();
+    saveLocal();
+    var todo = writtenIndexes();
+    if (!todo.length) { showStatus("Nothing written yet"); return; }
+    var files = filesForWritten(todo);
+    if (!sharingAvailable(files)) {
+      fallbackDownload(todo, "Sharing isn't available. Downloading the files instead.");
+      return;
+    }
+    // Called straight from the tap, so Safari still treats this as the user's action.
+    navigator.share({ files: files }).then(function () {
+      showStatus("Shared " + todo.length + letterWord(todo.length) + ". Choose Save to Files.");
+    }).catch(function (err) {
+      if (err && err.name === "AbortError") {
+        showStatus("Save cancelled");
+        return;
+      }
+      fallbackDownload(todo, "Sharing isn't available. Downloading the files instead.");
+    });
   });
 
   // ---------- start ----------
