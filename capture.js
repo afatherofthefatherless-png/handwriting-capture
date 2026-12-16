@@ -34,8 +34,8 @@
 
   // ---------- layout, in design points (half the 2732x2048 still pixels) ----------
   var LAYOUTS = {
-    landscape: { w: 1366, h: 1024, lines: [310, 435, 560, 685] },
-    portrait:  { w: 1024, h: 1366, lines: [400, 590, 780, 970] }
+    landscape: { w: 1366, h: 1024, lines: [636, 736, 836, 936] },
+    portrait:  { w: 1024, h: 1366, lines: [804, 956, 1108, 1260] }
   };
 
   var stage = document.getElementById("stage");
@@ -167,7 +167,7 @@
     nameEl.style.fontSize = "75px";
     var item = LETTERS[index];
     // Tall marks such as ? and ! reach up into "Write this letter" at the normal height.
-    nameEl.style.top = item.kind === "punctuation" ? "172px" : "";
+    nameEl.style.top = item.kind === "punctuation" ? "282px" : "";
     var L = layout();
     var rightLimit = L.w - 60;
     if (layoutName === "landscape") {

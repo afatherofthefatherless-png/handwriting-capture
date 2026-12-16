@@ -45,19 +45,19 @@ html, body {
   pointer-events: none;
 }
 #hdr-small {
-  left: 80px; top: 75px;
+  left: 80px; top: 185px;
   transform: translateY(-50%);
   font-size: 39px; font-weight: 400;
   color: rgb(170,172,170);
 }
 #hdr-name {
-  left: 80px; top: 145px;
+  left: 80px; top: 255px;
   transform: translateY(-50%);
   font-size: 75px; font-weight: 700;
   color: rgb(236,236,232);
 }
 #hdr-count {
-  right: 80px; top: 110px;
+  right: 80px; top: 220px;
   transform: translateY(-50%);
   font-size: 39px; font-weight: 400;
   color: rgb(170,172,170);
@@ -70,20 +70,20 @@ html, body {
   transform: translateY(-50%);
   pointer-events: none;
 }
-.g-top  { top: 310px; background: rgb(255,0,0); }
-.g-um   { top: 435px; background: rgb(255,160,0); }
-.g-lm   { top: 560px; background: rgb(0,200,0); }
-.g-base { top: 685px; background: rgb(0,80,255); }
+.g-top  { top: 636px; background: rgb(255,0,0); }
+.g-um   { top: 736px; background: rgb(255,160,0); }
+.g-lm   { top: 836px; background: rgb(0,200,0); }
+.g-base { top: 936px; background: rgb(0,80,255); }
 
 .glabel {
   left: 68px;
   font-size: 26px; font-weight: 400;
   transform: translateY(-50%);
 }
-.l-top  { top: 287px; color: rgb(255,0,0); }
-.l-um   { top: 412px; color: rgb(255,160,0); }
-.l-lm   { top: 537px; color: rgb(0,200,0); }
-.l-base { top: 662px; color: rgb(0,80,255); }
+.l-top  { top: 613px; color: rgb(255,0,0); }
+.l-um   { top: 713px; color: rgb(255,160,0); }
+.l-lm   { top: 813px; color: rgb(0,200,0); }
+.l-base { top: 913px; color: rgb(0,80,255); }
 
 #ink {
   position: absolute; inset: 0;
@@ -97,7 +97,7 @@ html, body {
 
 .btn {
   position: absolute;
-  top: 890px;
+  top: 28px;
   width: 310px; height: 90px;
   border-radius: 18px;
   font-family: "OpenDyslexic", sans-serif;
@@ -127,7 +127,7 @@ html, body {
 
 #status {
   position: absolute;
-  left: 0; right: 0; top: 1000px;
+  left: 0; right: 0; top: 990px;
   text-align: center;
   font-size: 18px;
   color: rgb(170,172,170);
@@ -136,14 +136,15 @@ html, body {
 
 /* Portrait: same pieces, stacked for a tall screen. Stage is 1024 x 1366 points. */
 #stage.portrait { width: 1024px; height: 1366px; }
-#stage.portrait #hdr-count { top: 75px; }
+#stage.portrait #hdr-count { top: 185px; }
 #stage.portrait .guide { left: 50px; right: 50px; }
 #stage.portrait .glabel { left: 58px; }
 #stage.portrait #btn-prev { left: 24px; width: 232px; font-size: 36px; }
 #stage.portrait #btn-undo { left: 272px; width: 232px; }
 #stage.portrait #btn-next { left: 520px; width: 232px; }
 #stage.portrait #btn-save { left: 768px; width: 232px; }
-#stage.portrait .btn { top: 1216px; }
+#stage.portrait .btn { top: 28px; }
+#stage.portrait #status { top: 1324px; }
 
 /* Punctuation symbols only. OpenDyslexic draws full stops, colons and
    ellipses as squares, and commas and speech marks as blocks, so the
