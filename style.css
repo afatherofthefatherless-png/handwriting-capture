@@ -117,14 +117,13 @@ html, body {
   color: rgb(18,18,18);
   border: 3px solid rgb(214,214,208);
 }
-#btn-undo { left: 178px; }
-#btn-next { left: 528px; }
-#btn-save { left: 878px; }
+#btn-prev { left: 48px; width: 296px; }
+#btn-undo { left: 372px; width: 296px; }
+#btn-next { left: 696px; width: 296px; }
+#btn-save { left: 1020px; width: 296px; }
 .btn:active { filter: brightness(1.25); }
 .btn[disabled] { opacity: 0.45; }
 
-#btn-back { left: 24px; top: 890px; width: 130px; height: 90px; font-size: 30px; }
-.small-btn { }
 
 #status {
   position: absolute;
@@ -140,9 +139,10 @@ html, body {
 #stage.portrait #hdr-count { top: 75px; }
 #stage.portrait .guide { left: 50px; right: 50px; }
 #stage.portrait .glabel { left: 58px; }
-#stage.portrait #btn-undo { left: 37px; }
-#stage.portrait #btn-next { left: 357px; }
-#stage.portrait #btn-save { left: 677px; }
+#stage.portrait #btn-prev { left: 24px; width: 232px; font-size: 36px; }
+#stage.portrait #btn-undo { left: 272px; width: 232px; }
+#stage.portrait #btn-next { left: 520px; width: 232px; }
+#stage.portrait #btn-save { left: 768px; width: 232px; }
 #stage.portrait .btn { top: 1216px; }
 
 /* Punctuation symbols only. OpenDyslexic draws full stops, colons and

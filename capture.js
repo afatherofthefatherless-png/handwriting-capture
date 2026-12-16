@@ -159,6 +159,7 @@
     }
     countEl.textContent = (index + 1) + " of " + LETTERS.length;
     document.getElementById("btn-next").disabled = index >= LETTERS.length - 1;
+    document.getElementById("btn-prev").disabled = index <= 0;
     fitHeader();
   }
 
@@ -313,6 +314,15 @@
     if (!L.strokes.length) { L.letterStart = null; L.layout = null; }
     fit();
     saveLocal();
+  });
+
+  document.getElementById("btn-prev").addEventListener("click", function () {
+    finishCurrentIfAny();
+    if (index > 0) index--;
+    showHeader();
+    fit();
+    saveLocal();
+    hideStatus();
   });
 
   document.getElementById("btn-next").addEventListener("click", function () {
