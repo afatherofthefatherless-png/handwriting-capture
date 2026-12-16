@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="icon" href="data:,">
+<title>Write this letter</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <div id="paper"></div>
+  <div id="hdr-small">Write this letter</div>
+  <div id="hdr-name">Capital A</div>
+  <div id="hdr-count">1 of 62</div>
+
+  <div class="glabel l-top">Top line</div>
+  <div class="glabel l-um">Upper middle line</div>
+  <div class="glabel l-lm">Lower middle line</div>
+  <div class="glabel l-base">Base line</div>
+
+  <canvas id="ink"></canvas>
+  <div id="guides-top">
+    <div class="guide g-top" data-line="top"></div>
+    <div class="guide g-um" data-line="upper middle"></div>
+    <div class="guide g-lm" data-line="lower middle"></div>
+    <div class="guide g-base" data-line="base"></div>
+  </div>
+
+  <button id="btn-undo" class="btn btn-dark" type="button">Undo</button>
+  <button id="btn-next" class="btn btn-dark" type="button">Next</button>
+  <button id="btn-save" class="btn btn-light" type="button">Save</button>
+
+  <div id="status" hidden></div>
+</div>
+<script src="capture.js"></script>
+</body>
+</html>

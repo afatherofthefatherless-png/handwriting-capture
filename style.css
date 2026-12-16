@@ -1,0 +1,162 @@
+@font-face {
+  font-family: "OpenDyslexic";
+  src: url("fonts/OpenDyslexic-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "OpenDyslexic";
+  src: url("fonts/OpenDyslexic-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: block;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body {
+  margin: 0; padding: 0; width: 100%; height: 100%;
+  background: #050606;
+  overflow: hidden;
+  font-family: "OpenDyslexic", sans-serif;
+  -webkit-user-select: none; user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* The stage is laid out in design points. Landscape design is 1366 x 1024
+   (the 2732 x 2048 stills are exactly 2x that). JS scales it to fit. */
+#stage {
+  position: absolute;
+  left: 0; top: 0;
+  width: 1366px; height: 1024px;
+  transform-origin: 0 0;
+  overflow: hidden;
+  color: rgb(236,236,232);
+}
+#paper {
+  position: absolute; inset: 0;
+  background: #0b0c0c url("board.webp") center / 100% 100% no-repeat;
+}
+
+#hdr-small, #hdr-name, #hdr-count, .glabel {
+  position: absolute;
+  white-space: nowrap;
+  line-height: 1;
+  pointer-events: none;
+}
+#hdr-small {
+  left: 80px; top: 75px;
+  transform: translateY(-50%);
+  font-size: 39px; font-weight: 400;
+  color: rgb(170,172,170);
+}
+#hdr-name {
+  left: 80px; top: 145px;
+  transform: translateY(-50%);
+  font-size: 75px; font-weight: 700;
+  color: rgb(236,236,232);
+}
+#hdr-count {
+  right: 80px; top: 110px;
+  transform: translateY(-50%);
+  font-size: 39px; font-weight: 400;
+  color: rgb(170,172,170);
+}
+
+.guide {
+  position: absolute;
+  left: 60px; right: 60px;
+  height: 3.5px;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.g-top  { top: 310px; background: rgb(255,0,0); }
+.g-um   { top: 435px; background: rgb(255,160,0); }
+.g-lm   { top: 560px; background: rgb(0,200,0); }
+.g-base { top: 685px; background: rgb(0,80,255); }
+
+.glabel {
+  left: 68px;
+  font-size: 26px; font-weight: 400;
+  transform: translateY(-50%);
+}
+.l-top  { top: 287px; color: rgb(255,0,0); }
+.l-um   { top: 412px; color: rgb(255,160,0); }
+.l-lm   { top: 537px; color: rgb(0,200,0); }
+.l-base { top: 662px; color: rgb(0,80,255); }
+
+#ink {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  touch-action: none;
+  cursor: crosshair;
+}
+/* guide lines redrawn above the ink so they stay visible over the writing, as on the stills */
+#guides-top { position: absolute; inset: 0; pointer-events: none; }
+#guides-top .guide { height: 3.5px; }
+
+.btn {
+  position: absolute;
+  top: 890px;
+  width: 310px; height: 90px;
+  border-radius: 18px;
+  font-family: "OpenDyslexic", sans-serif;
+  font-weight: 700;
+  font-size: 46px;
+  line-height: 1;
+  padding: 0;
+  touch-action: manipulation;
+}
+.btn-dark {
+  background: rgb(28,30,30);
+  color: rgb(236,236,232);
+  border: 3px solid rgb(200,200,196);
+}
+.btn-light {
+  background: rgb(214,214,208);
+  color: rgb(18,18,18);
+  border: 3px solid rgb(214,214,208);
+}
+#btn-undo { left: 178px; }
+#btn-next { left: 528px; }
+#btn-save { left: 878px; }
+.btn:active { filter: brightness(1.25); }
+.btn[disabled] { opacity: 0.45; }
+
+#btn-back { left: 24px; top: 890px; width: 130px; height: 90px; font-size: 30px; }
+.small-btn { }
+
+#status {
+  position: absolute;
+  left: 0; right: 0; top: 1000px;
+  text-align: center;
+  font-size: 18px;
+  color: rgb(170,172,170);
+  pointer-events: none;
+}
+
+/* Portrait: same pieces, stacked for a tall screen. Stage is 1024 x 1366 points. */
+#stage.portrait { width: 1024px; height: 1366px; }
+#stage.portrait #hdr-count { top: 75px; }
+#stage.portrait .guide { left: 50px; right: 50px; }
+#stage.portrait .glabel { left: 58px; }
+#stage.portrait #btn-undo { left: 37px; }
+#stage.portrait #btn-next { left: 357px; }
+#stage.portrait #btn-save { left: 677px; }
+#stage.portrait .btn { top: 1216px; }
+
+/* Punctuation symbols only. OpenDyslexic draws full stops, colons and
+   ellipses as squares, and commas and speech marks as blocks, so the
+   symbol itself uses a bundled serif subset. That keeps the dots round and the apostrophe, comma and speech marks in their usual shape.
+   The name stays OpenDyslexic. */
+@font-face {
+  font-family: "PunctSymbols";
+  src: url("fonts/PunctSymbols.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+}
+.hdr-sym {
+  font-family: "PunctSymbols", serif;
+  font-weight: 700;
+  font-size: 1.45em;
+}
