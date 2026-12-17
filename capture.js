@@ -1,5 +1,6 @@
-/* Handwriting capture page. Local only: nothing is uploaded anywhere.
-   Saves one JSON file per letter (plus an optional SVG preview). */
+/* Handwriting capture page.
+   Save sends one JSON file and one SVG picture per written letter straight to
+   Robin's Google Drive folder "Apple Pencil handwriting clips" (see drive.js). */
 (function () {
   "use strict";
 
@@ -409,81 +410,27 @@
     return out.join("\n");
   }
 
-  function download(blob, filename) {
-    var url = URL.createObjectURL(blob);
-    var a = document.createElement("a");
-    a.href = url;
-    a.download = filename;
-    a.rel = "noopener";
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(function () { URL.revokeObjectURL(url); }, 10000);
-  }
-
-  function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
-
   function writtenIndexes() {
     var todo = [];
     letters.forEach(function (L, n) { if (L.strokes.length) todo.push(n); });
     return todo;
   }
 
-  function letterWord(count) {
-    return count === 1 ? " letter" : " letters";
-  }
-
-  function filesForWritten(todo) {
-    var files = [];
-    for (var k = 0; k < todo.length; k++) {
-      var n = todo[k];
-      var base = fileBase(n);
-      files.push(new File([JSON.stringify(letterJSON(n), null, 2)], base + ".json", { type: "application/json" }));
-      files.push(new File([letterSVG(n)], base + ".svg", { type: "image/svg+xml" }));
-    }
-    return files;
-  }
-
-  function sharingAvailable(files) {
-    if (typeof navigator.share !== "function" || typeof navigator.canShare !== "function") return false;
-    try { return navigator.canShare({ files: files }); } catch (e) { return false; }
-  }
-
-  async function downloadWritten(todo) {
-    for (var k = 0; k < todo.length; k++) {
-      var n = todo[k];
-      download(new Blob([JSON.stringify(letterJSON(n), null, 2)], { type: "application/json" }), fileBase(n) + ".json");
-      await wait(350);
-      download(new Blob([letterSVG(n)], { type: "image/svg+xml" }), fileBase(n) + ".svg");
-      await wait(350);
-    }
-  }
-
-  async function fallbackDownload(todo, reason) {
-    showStatus(reason);
-    await downloadWritten(todo);
-  }
-
-  document.getElementById("btn-save").addEventListener("click", function () {
-    finishCurrentIfAny();
-    saveLocal();
-    var todo = writtenIndexes();
-    if (!todo.length) { showStatus("Nothing written yet"); return; }
-    var files = filesForWritten(todo);
-    if (!sharingAvailable(files)) {
-      fallbackDownload(todo, "Sharing isn't available. Downloading the files instead.");
-      return;
-    }
-    // Called straight from the tap, so Safari still treats this as the user's action.
-    navigator.share({ files: files }).then(function () {
-      showStatus("Shared " + todo.length + letterWord(todo.length) + ". Choose Save to Files.");
-    }).catch(function (err) {
-      if (err && err.name === "AbortError") {
-        showStatus("Save cancelled");
-        return;
+  // ---------- Save: straight to Google Drive (see drive.js) ----------
+  // No share sheet and no download onto the iPad.
+  HandwritingDrive.attach({
+    before: function () { finishCurrentIfAny(); saveLocal(); },
+    todo: writtenIndexes,
+    files: function (todo) {
+      var files = [];
+      for (var k = 0; k < todo.length; k++) {
+        var n = todo[k];
+        var base = fileBase(n);
+        files.push({ name: base + ".json", type: "application/json", text: JSON.stringify(letterJSON(n), null, 2) });
+        files.push({ name: base + ".svg", type: "image/svg+xml", text: letterSVG(n) });
       }
-      fallbackDownload(todo, "Sharing isn't available. Downloading the files instead.");
-    });
+      return files;
+    }
   });
 
   // ---------- start ----------

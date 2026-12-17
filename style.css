@@ -161,3 +161,18 @@ html, body {
   font-weight: 700;
   font-size: 1.45em;
 }
+
+/* Save status for Google Drive uploads: a band in the empty area below
+   "Write this letter" and above the top guide line, clear of the buttons,
+   the title and the four guide lines. */
+#status {
+  left: 80px; right: 80px;
+  top: 360px;
+  font-size: 30px;
+  line-height: 1.25;
+  color: rgb(214,214,208);
+  z-index: 3;
+}
+#status.ok { color: rgb(120,230,140); }
+#status.err { color: rgb(255,120,110); }
+#stage.portrait #status { top: 370px; }
